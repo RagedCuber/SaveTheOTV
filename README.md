@@ -3,8 +3,8 @@ They do not function as proper meatAPIs for ENES100, so I shall replace them all
 Fear me, for I have become claude, the replacer of jobs
 (yes im taking all these kids jobs)
 
-## File structure: 
-# /pico
+#### File structure: 
+###### /pico
 **mainpy:** total integration of all other non-test files (below)
 **config.py:** initialize all constants. (VERIFY) to check irl
 **navigation.py:** general use navigation code segments
@@ -19,5 +19,5 @@ Fear me, for I have become claude, the replacer of jobs
 **test_nav.py:** configurable step by step instructions for nav
 **test_mission.py:** fire mission executable stationary (non-drivetrain involved) code
 
-# /esp32
+###### /esp32
 **main.py:** establish link with vision system, then repeatedly query vision system and relay to pico using UART
