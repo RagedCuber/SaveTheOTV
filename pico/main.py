@@ -1,6 +1,6 @@
 # main.py -- runs the stages selected in config.py (RUN_NAV_TO_MISSION / RUN_MISSION / RUN_NAV_TO_GOAL).
 # Save to the Pico as main.py to run automatically at power-up.
-from time import sleep
+from time import sleep, sleep_ms
 import config as C
 from util import log
 from drivers import Drivetrain, Servo, Ultrasonics
@@ -19,10 +19,19 @@ def main():
     try:
         log("waiting for ESP32 / vision link...")
         if not vision.wait_for_link(60):
-            log("NO LINK from ESP32 -- check wiring/power. Aborting.")
+            log("NO LINK from ESP32 -- run test_link_diag.py to find out why. Aborting.")
             return
+        log("link OK")
+
+        if C.RUN_VISION_LINK_TEST:
+            while True:
+                vision.poll()
+                log("raw", vision.get_raw_pose(), "ref", vision.get_pose(),
+                    "frames", vision.pose_frames, "bad", vision.bad_frames)
+                sleep_ms(200)
+
         servo.write(C.SERVO_REST_DEG)
-        log("link OK. starting in", C.START_DELAY_S, "s")
+        log("starting in", C.START_DELAY_S, "s")
         sleep(C.START_DELAY_S)
 
         stages = (("NAV_TO_MISSION", C.RUN_NAV_TO_MISSION, nav.to_mission_site),

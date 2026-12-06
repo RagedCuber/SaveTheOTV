@@ -2,16 +2,12 @@
 #   VERIFY  = placeholder guessed from the arena docs/image. Check against the real arena.
 #   MEASURE = you must measure this on your own OTV.
 #   TUNE    = starting value for a control gain; adjust during testing.
-
-# ChatGPT has been used in the creation of this config.py file
-# soley for the purpose of error checking pins, variable name
-# consistency checks, comment writing, and intializing placeholders
-
 from math import pi
 
 # =====================================================================
 # 1. WHICH STAGES RUN  (main.py)  -- flip these to test pieces alone
 # =====================================================================
+RUN_VISION_LINK_TEST = True   # True = main.py only prints the pose; nothing moves (set False for normal runs)
 RUN_NAV_TO_MISSION = True    # stage 1: drive from start to the fire site
 RUN_MISSION        = True    # stage 2: topography + flame count + extinguish
 RUN_NAV_TO_GOAL    = True    # stage 3: back away, pass obstacles, cross limbo/log, enter goal zone
@@ -24,8 +20,8 @@ VERBOSE            = True
 # 2. PICO 2 PINS (GP numbers)
 # =====================================================================
 UART_ID     = 0
-PIN_UART_TX = 0      # GP0 -> ESP32 GPIO18 (U1RXD)
-PIN_UART_RX = 1      # GP1 <- ESP32 GPIO17 (U1TXD)
+PIN_UART_TX = 0      # GP0 -> ESP32 GPIO16 (RX2)
+PIN_UART_RX = 1      # GP1 <- ESP32 GPIO17 (TX2)
 UART_BAUD   = 115200
 
 # Cytron MDD3A (dual-PWM mode: one PWM per input, no direction pin)
