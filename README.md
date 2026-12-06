@@ -1,7 +1,6 @@
-### In light of my groupmembers having suboptimal skills overall
-They do not function as proper meatAPIs for ENES100, so I shall replace them all
-Fear me, for I have become claude, the replacer of jobs
-(yes im taking all these kids jobs)
+### In pursuit of greater functionality..
+Some things are broken which are to be fixed \
+Fear me, for I have become claude, the replacer of jobs..\
 
 #### File structure: 
 ###### /pico
