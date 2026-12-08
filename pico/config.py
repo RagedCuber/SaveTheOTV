@@ -7,11 +7,11 @@ from math import pi
 # =====================================================================
 # 1. WHICH STAGES RUN  (main.py)  -- flip these to test pieces alone
 # =====================================================================
-RUN_VISION_LINK_TEST = True   # True = main.py only prints the pose; nothing moves (set False for normal runs)
-RUN_NAV_TO_MISSION = True    # stage 1: drive from start to the fire site
-RUN_MISSION        = True    # stage 2: topography + flame count + extinguish
+RUN_VISION_LINK_TEST = False   # True = main.py only prints the pose; nothing moves (set False for normal runs)
+RUN_NAV_TO_MISSION = False    # stage 1: drive from start to the fire site
+RUN_MISSION        = False    # stage 2: topography + flame count + extinguish
 RUN_NAV_TO_GOAL    = True    # stage 3: back away, pass obstacles, cross limbo/log, enter goal zone
-ABORT_ON_STAGE_FAIL = False  # True = stop everything if a stage reports failure
+ABORT_ON_STAGE_FAIL = True  # True = stop everything if a stage reports failure
 START_DELAY_S      = 3       # pause after boot before moving
 SEND_MISSION_TO_VISION = True  # False = never transmit mission values (bench testing)
 VERBOSE            = True

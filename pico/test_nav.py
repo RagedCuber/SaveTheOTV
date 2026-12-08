@@ -11,8 +11,8 @@ from vision_link import VisionLink
 from navigation import Navigator
 
 TESTS = ["TURN"]
-TURN_TARGET_RAD = 0.0
-GOTO_X, GOTO_Y = 1.0, 1.0
+TURN_TARGET_RAD = 1.0
+GOTO_X, GOTO_Y = 4.0, 1.0
 
 drive, sonar, vision = Drivetrain(), Ultrasonics(), VisionLink()
 nav = Navigator(drive, sonar, vision)

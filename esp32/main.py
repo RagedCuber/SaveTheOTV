@@ -8,9 +8,9 @@ from machine import UART, Pin
 from time import ticks_ms, ticks_diff, sleep_ms
 
 # ---------------- EDIT THESE ----------------
-TEAM_NAME = "YourTeamName"   # shows in the vision system
-ARUCO_ID  = 10               # CHANGE: your marker ID (4x4 dictionary; 0-5 are not allowed)
-ROOM_NUM  = 1116             # 1116, 1120 or 1201
+TEAM_NAME = "FireLordOzai"   # shows in the vision system
+ARUCO_ID  = 132               # CHANGE: your marker ID (4x4 dictionary; 0-5 are not allowed)
+ROOM_NUM  = 1120             # 1116, 1120 or 1201
 TEAM_TYPE = "FIRE"
 UART_ID, TX_PIN, RX_PIN, BAUD = 2, 17, 16, 115200
 POSE_PERIOD_MS = 50          # 20 Hz
